@@ -5,6 +5,7 @@
 //https://stackoverflow.com/questions/65384277/error-failed-to-read-compiled-module-no-such-file-or-directory
 #include "udfs/vector.hpp"
 #include <string>
+#include <memory>  // For std::unique_ptr
 
 // export module MyVectorModule;
 
@@ -98,6 +99,11 @@ void write2(MyVector<std::string>& vs) // Vector of some strings
 }
 
 
+// Function that returns a unique_ptr to the abstract base class
+std::unique_ptr<Container<int>> createContainer() {
+    MyVector<int> vv = MyVector<int>{1,2,3, 4};
+    return std::make_unique<MyVector<int>>(vv);
+}
 
 
 void vector_playground() {
@@ -141,4 +147,11 @@ void vector_playground() {
     for (auto i:v3) {
         std::cout << i << std::endl;
     }
+
+    auto mc = createContainer();
+    // auto rf_mc = *mc; // Not allowed
+    Container<int>& c = *mc;
+
+    std::cout << "iterating over Container" << std::endl;
+    std::cout << (*mc)[0] << std::endl;
 }

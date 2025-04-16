@@ -10,6 +10,9 @@ set(SOURCES
     src/anagrams.cpp
     src/new.cpp
     src/frogjump.cpp
+    src/maxprefix.cpp
+    src/balance.cpp
+    src/taxi_service.cpp
 )
 
 add_library(${PROJECT_NAME} ${SOURCES})

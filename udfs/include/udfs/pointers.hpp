@@ -7,7 +7,7 @@
 #include <condition_variable>
 
 void AdvancedSharedPtr();                   // Forward reference
-void Basics();                   // Forward reference
+void Basics();                              // Forward reference
 void FileExample();                         // Forward reference
 void WeakPtrDemo();                         // Forward reference
 void MutCond();
@@ -216,4 +216,41 @@ void MutCond() {
         condition.wait(lock); //Wait for MyFunction to finish, a lambda can be passed also to protects against spurious wake up e.g (lock,[](){return *some condition*})
         lock.unlock(); // might not be needed since unique lock 
     };
+}
+
+// Par iterator
+
+std::mutex vec_mutex;
+
+void incrementChunk(std::vector<int>& data, size_t start, size_t end, int thread_id) {
+    for (size_t i = start; i < end; ++i) {
+        std::lock_guard<std::mutex> lock(vec_mutex);  // Lock before modifying
+        data[i] += 1;
+        std::cout << "Thread " << thread_id << " incremented data[" << i << "] to " << data[i] << "\n";
+    }
+}
+
+int pointers_playground() {
+    std::vector<int> data(20);
+    for (int i = 0; i < data.size(); ++i) data[i] = i;
+
+    const size_t numThreads = 4;
+    size_t chunkSize = data.size() / numThreads;
+    std::vector<std::thread> threads;
+
+    for (size_t t = 0; t < numThreads; ++t) {
+        size_t start = t * chunkSize;
+        size_t end = (t == numThreads - 1) ? data.size() : start + chunkSize;
+
+        threads.emplace_back(incrementChunk, std::ref(data), start, end, t);
+    }
+
+    for (auto& t : threads) t.join();
+
+    // Final output
+    std::cout << "\nFinal vector:\n";
+    for (int val : data) std::cout << val << " ";
+    std::cout << std::endl;
+
+    return 0;
 }

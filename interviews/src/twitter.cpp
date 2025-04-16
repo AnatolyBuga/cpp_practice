@@ -101,7 +101,7 @@ public:
 };
 
 
-int main()
+int twitter_playground()
 {
     Twitter twitter;        
     twitter.register_user(1);

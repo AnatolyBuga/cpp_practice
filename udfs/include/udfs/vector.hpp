@@ -32,16 +32,35 @@ enum class MyError
     overflow
 };
 
+// Abstract class cannot be returned from function directly
+// must be a pointer
 template<typename T>
 class Container {
     public:
-        virtual T& operator[](int i) const = 0; // pure virtual function, MUST be overriden
+        // PURE virtual function, 
+        // =0 means MUST be overriden
+        virtual T& operator[](int i) const = 0; 
+        // PURE virtual - makes it ABSTRACT BASE CLASS
+        // to override use OVERRIDE:  int size() const override
         virtual int size() const = 0; // const member function(cannot change Class), MUST be overriden
+        // REGULAR Virtual - CAN be overriden doesn't have to be
+        // Distructor MUST BE VIRTUAL
         virtual ~Container() {} // destructor (§5.2.2)
+        // Without VIRTUAL can NOT be OVERRIDEN
+        // but can be REDECLARED
+
+        // virtual std::unique_ptr<Container> clone() const {
+        //     return std::make_unique<Container>(*this);
+        // }; 
 };
 
+// see also vector.cpp
+// =, ->, (), [] operators must be defined inside, other can be outside
 template<typename T>
-class MyVector: public Container<T> {
+class MyVector: public Container<T> { // here :public
+    // makes public members of Container public in MyVector
+    // and protected are protected, private not accessible from child
+    // :protected  
 public:
     using value_type = T;
     // https://stackoverflow.com/questions/2785612/c-what-does-the-colon-after-a-constructor-mean
