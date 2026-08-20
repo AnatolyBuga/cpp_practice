@@ -1,6 +1,11 @@
 #include <iostream>
 using namespace std;
 
+// Our `complex` lives in its own namespace: at global scope the name would be
+// ambiguous with std::complex, which `using namespace std` above drags in
+// (libstdc++ 15 pulls <complex> in transitively via <iostream>).
+namespace udfs {
+
 // =, ->, (), [] operators must be defined inside, other can be outside
 class complex {
     double re = 0, im = 0;
@@ -33,10 +38,13 @@ complex operator+(complex a, complex b) {
     return y; // copy?
 }
 
+} // namespace udfs
 
+// stays at global scope: declared as such in udfs/include/udfs/vector.hpp
 void complex_playground() { 
-    auto c = complex(1,2);
-    auto c2 = complex(3,4);
+    // operator+ and operator<< are found by ADL, since the args are udfs types
+    auto c = udfs::complex(1,2);
+    auto c2 = udfs::complex(3,4);
     std::cout << "complex sum: " << c+c2 << std::endl;
     // c.re; error since private
 }

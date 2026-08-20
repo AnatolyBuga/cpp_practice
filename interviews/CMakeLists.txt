@@ -13,6 +13,7 @@ set(SOURCES
     src/maxprefix.cpp
     src/balance.cpp
     src/taxi_service.cpp
+    src/sorting.cpp
 )
 
 add_library(${PROJECT_NAME} ${SOURCES})

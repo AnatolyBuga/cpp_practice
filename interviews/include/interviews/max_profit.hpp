@@ -7,7 +7,7 @@ float max_profit(const std::vector<float>& prices ) {
     float max_profit = 0;
     float min_so_far = prices[0];
 
-    for (int i = 1; i<prices.size(); ++i){
+    for (std::size_t i = 1; i<prices.size(); ++i){
     //for (auto p: prices) {
         float p = prices[i];
         if (p<min_so_far) {

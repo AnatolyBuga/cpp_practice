@@ -14,7 +14,7 @@ target_compile_options(udfs_compiler_flags INTERFACE
 #   "$<${msvc_cxx}:-W3>"
 # wrap in build interface to see during builds only (but actually works same as above)
 # note gcc_like_cxx is defined in top level 
-  "$<${gcc_like_cxx}:$<BUILD_INTERFACE:-Wall;-Wextra;-Wshadow;-Wformat=2;-Wunused>>"
+  "$<${gcc_like_cxx}:$<BUILD_INTERFACE:-Wall;-Wextra;-Wshadow;-Wformat=2;-Wunused;-Wno-unused-variable;-Wno-unused-parameter>>"
   "$<${msvc_cxx}:$<BUILD_INTERFACE:-W3>>"
 )
 

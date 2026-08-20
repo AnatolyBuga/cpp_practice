@@ -2,11 +2,13 @@ cmake_minimum_required(VERSION 3.24)
 project(BOOK LANGUAGES CXX VERSION 1.0) # prject name
 
 # It seems those get overriden below for OpenMP
-set(CMAKE_C_COMPILER "C:\\msys64\\mingw64\\bin\\gcc.exe")
-set(CMAKE_CXX_COMPILER "C:\\msys64\\mingw64\\bin\\g++.exe")
+if(WIN32) # these hardcoded MSYS2 paths only exist on Windows
+  set(CMAKE_C_COMPILER "C:\\msys64\\mingw64\\bin\\gcc.exe")
+  set(CMAKE_CXX_COMPILER "C:\\msys64\\mingw64\\bin\\g++.exe")
 
-set(CMAKE_AR "gcc-ar")
-set(CMAKE_LINKER "gcc-ld")
+  set(CMAKE_AR "gcc-ar")
+  set(CMAKE_LINKER "gcc-ld")
+endif()
 
 if (MSVC)
     message("USING MSVC COMPILER")

@@ -36,3 +36,6 @@
 /.cache*
 /.vscode*
 /.venv
+# artifacts_demo hand-built executables (no extension, so not matched above)
+/artifacts_demo/demo_static
+/artifacts_demo/demo_shared

@@ -13,8 +13,8 @@ double sqr(double){
     return 2;
 };
 
-void f(const int& x) {
-  int& y = const_cast<int&>(x);
+void f(const int& x) { // doesn't copy x since x is read only
+  int& y = const_cast<int&>(x); // override const
   y+=1;
   std::cout << "Number after adding 1 with const_cast: " << y << std::endl;
 }
@@ -83,7 +83,7 @@ void variable_in_if(vector<int>& v)
 void playground() {
     // Pointer Просто хранит какой-то адрес
     char c = 'A';
-    void* addr =  &c;
+    void* addr =  &c; // addr hold address of c
     cout <<"ref to c: "<< &c << endl;
     cout <<"pointer to c: "<< addr << endl;
     // Если указатель никуда не ссылается,
@@ -99,7 +99,35 @@ void playground() {
     // References are particularly useful for specifying function arguments. 
     // To access the value pointed to by a pointer, you use ∗; that is implicitly done for a reference.
 
-    //In an expression ∗ means ‘‘contents of’’ and & means ‘‘address of.’’
+    // IN DECLARATION(left side) * means `holds addr of`    and & means "reference to"(another name for)
+    //IN EXPRESSION (right side) ∗ means ‘‘contents of’’ and & means ‘‘address of.’’ 
+
+    int k8 = 65;
+
+    int* p = &k8;   // p is sticky note: with k's address written down; p holds addr of k
+    // int*p = k; // error - p is 
+    // int* p = (int*) k;   // compiles; *p almost certainly segfaults
+    int& r = k8;    // nickname: r is just another word for c
+    const int& r2 = k8; // r2 is immutable ref
+
+    // to change k
+    *p = 10;   // "go to the address written on the note, put 10 there"
+    r = 20;   // "put 20 in c" — because r IS c
+
+    int b = 737;
+    p = &b;   // the note now has b's address. k is untouched.
+    r = b;    // this does NOT make r mean b.
+            // It puts b's value INTO k. k is overwritten.
+
+    // other ways to declare a note which holds an addr
+    // void*  addr    = &c;              // L86  - & : address of a variable
+    // int*   intPtr  = (int*) addr;     // L127 - from another pointer
+    // int*   i1      = intPtr;          // L132 - copy another pointer
+    // int*   data    = new int[n];      // L162 - new already returns an address
+    // int*   j       = ar;              // L173 - an array decays to a pointer
+    // void*  invalid = nullptr;         // L91  - the "blank note"
+
+
 
     // Размер указателя, например, 4 - это количество
     // байт необходимых для размещения адреса
