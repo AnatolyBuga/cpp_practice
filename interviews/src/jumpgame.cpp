@@ -3,6 +3,8 @@
 #include <cassert>
 #include <utility>  // For std::move
 
+// leet code 55
+
 
 bool can_jump_to_last(std::vector<int>&& jumps) {
     int n = jumps.size();
@@ -13,7 +15,11 @@ bool can_jump_to_last(std::vector<int>&& jumps) {
     }
 
     for(int i=0; i<n-1 && i<=maxreach; i++){
+
+        // new maxreach is current pos plus "maximum jump length at that position"
         maxreach = std::max(maxreach, i+jumps[i]);
+
+        // we need to get to n-1
         if (maxreach >= n-1){
             return true;
         }

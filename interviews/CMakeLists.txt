@@ -14,6 +14,9 @@ set(SOURCES
     src/balance.cpp
     src/taxi_service.cpp
     src/sorting.cpp
+    src/tree_traversion.cpp
+    src/longest_common_substr.cpp
+    src/cache_alignment.cpp
 )
 
 add_library(${PROJECT_NAME} ${SOURCES})
@@ -22,3 +25,7 @@ add_library(sub::lib2 ALIAS ${PROJECT_NAME})
 target_include_directories( ${PROJECT_NAME}
     PUBLIC ${PROJECT_SOURCE_DIR}/include
 )
+
+# std::thread in cache_alignment.cpp needs -pthread
+find_package(Threads REQUIRED)
+target_link_libraries(${PROJECT_NAME} PUBLIC Threads::Threads)

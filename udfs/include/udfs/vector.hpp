@@ -63,8 +63,13 @@ class MyVector: public Container<T> { // here :public
     // :protected  
 public:
     using value_type = T;
+    
     // https://stackoverflow.com/questions/2785612/c-what-does-the-colon-after-a-constructor-mean
-    // Reason for initializing the const data member in the initializer list is because no memory is allocated separately for const data member, it is folded in the symbol table due to which we need to initialize it in the initializer list. 
+    // Reason for initializing the const data member in the initializer list is because 
+    // no memory is allocated separately for const data member, 
+    // it is folded in the symbol table due to which we need to initialize it 
+    // in the initializer list. 
+
     // Reference members must be initialized using the Initializer List
     // default: https://stackoverflow.com/questions/20828907/the-new-syntax-default-in-c11
     // MyVector(int s) :elem{new double[s]}, sz{s} { std::cout << "Default constructor called" << std::endl; } // construct a Vector

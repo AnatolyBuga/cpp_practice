@@ -155,3 +155,21 @@ void vector_playground() {
     std::cout << "iterating over Container" << std::endl;
     std::cout << (*mc)[0] << std::endl;
 }
+// ---------------------------------------------------------------------------
+// EXPLICIT INSTANTIATION
+// ---------------------------------------------------------------------------
+// A template is not code until it is instantiated, and instantiating needs the
+// DEFINITION - not just the declaration in vector.hpp. Other .cpp files (e.g.
+// bin/src/templates_functors.cpp) only ever see the header, so they emit calls
+// and rely on the linker finding a body here.
+//
+// That used to work by accident: vector_playground() below uses
+// MyVector<int>{1,2,3}, which implicitly instantiated the members into COMDAT
+// weak symbols. At -O2 the compiler inlines them into their only caller and is
+// free to DROP the out-of-line copy, so the symbol disappears and the link
+// breaks with "undefined reference to MyVector<int>::MyVector(...)".
+//
+// This line says: emit every member of MyVector<int> here, unconditionally.
+// The alternative (and the usual C++ answer) is to move the definitions into
+// the header, where every TU can instantiate them itself.
+template class MyVector<int>;
