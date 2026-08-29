@@ -46,6 +46,7 @@ int main(int argc, char* argv[]) {
   init_list_playground();
   tree_traversion_playground();
   longest_common_substr_playground();
+  max_profit_playground();
   cache_alignment_playground();
 
   udfslib mylib;

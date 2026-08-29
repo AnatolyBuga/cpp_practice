@@ -16,6 +16,7 @@ set(SOURCES
     src/sorting.cpp
     src/tree_traversion.cpp
     src/longest_common_substr.cpp
+    src/max_profit.cpp
     src/cache_alignment.cpp
 )
 

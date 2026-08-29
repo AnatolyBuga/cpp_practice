@@ -5,11 +5,6 @@
 using VI = std::vector<int>;
 void sort_inplace(VI& mut_v);   // <-- declaration, no body
 
-// moves existing
-// VI sort_move(VI&& v){
-//     return v;
-// }
-
 // returns sorted copy
 VI sorted_copy(const VI& v){
 
@@ -27,9 +22,6 @@ VI sorted_copy(const VI& v){
 //
 void sort_inplace(VI& mut_v){
     
-    // for (auto i:mut_v)
-
-    // instead do index for loop
     // size_t is unsigned and .size() returns size_t, so when comparing i<mut_v.size() then no conversion needed
     // size_t is guaranteed to be big enough for any vector
     // write i+1<mut_v.size() in case size() is 0
@@ -37,7 +29,7 @@ void sort_inplace(VI& mut_v){
     for (std::size_t i = 1; i<mut_v.size(); ++i){
         
         // i = 2
-        auto a = mut_v[i]; // 1 @2
+        auto curr_val = mut_v[i]; // 1 @2
 
         size_t tmp_i = i;
         
@@ -47,8 +39,8 @@ void sort_inplace(VI& mut_v){
             
             auto b = mut_v[_j]; // 3 @1 ||| 2@0
             
-            if (b>a) { // swap and continue
-                mut_v[_j] = a; // @1 = 1 |||  @0 = 1
+            if (b>curr_val) { // swap and continue
+                mut_v[_j] = curr_val; // @1 = 1 |||  @0 = 1
                 mut_v[tmp_i] = b; // @2 = 3 ||| @1 = 2
                 tmp_i = _j; // now @1 ||| @0
             } else {break;}
