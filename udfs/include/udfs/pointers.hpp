@@ -232,7 +232,7 @@ void incrementChunk(std::vector<int>& data, size_t start, size_t end, int thread
 
 int pointers_playground() {
     std::vector<int> data(20);
-    for (int i = 0; i < data.size(); ++i) data[i] = i;
+    for (std::size_t i = 0; i < data.size(); ++i) data[i] = static_cast<int>(i);
 
     const size_t numThreads = 4;
     size_t chunkSize = data.size() / numThreads;

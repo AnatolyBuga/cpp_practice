@@ -15,9 +15,13 @@ set(SOURCES
     src/taxi_service.cpp
     src/sorting.cpp
     src/tree_traversion.cpp
+    src/tree_traversion2.cpp
     src/longest_common_substr.cpp
     src/max_profit.cpp
+    src/subarr_maxsum.cpp
     src/cache_alignment.cpp
+    src/cache_stride.cpp
+    src/cache_layout.cpp
 )
 
 add_library(${PROJECT_NAME} ${SOURCES})

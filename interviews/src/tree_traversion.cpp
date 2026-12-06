@@ -36,11 +36,11 @@ std::unique_ptr<Node> make(int v,
 
 // Recursive. The call stack IS the stack: each recursive call remembers where
 // to come back to. Order of the three lines below decides pre/in/post-order.
-void dfs_preorder(const Node* n, std::vector<int>& out) {
+void dfs_preorder(const Node* n, std::vector<int>& mut_out) {
     if (n == nullptr) return;          // base case: nothing to do
-    out.push_back(n->value);           // visit self  FIRST -> preorder
-    dfs_preorder(n->left.get(), out);
-    dfs_preorder(n->right.get(), out);
+    mut_out.push_back(n->value);           // visit self  FIRST -> preorder
+    dfs_preorder(n->left.get(), mut_out);
+    dfs_preorder(n->right.get(), mut_out);
 }
 
 void dfs_inorder(const Node* n, std::vector<int>& out) {
@@ -66,9 +66,32 @@ std::vector<int> dfs_iterative(const Node* root) {
     std::stack<const Node*> todo;      // LIFO: last in, first out
     todo.push(root);
 
+    //   A STACK grows and shrinks at ONE end. top() reads that end, and it is
+    //   the same end push() writes to, so the LAST thing in is the FIRST out.
+    //
+    //          push ->  +---+  <- top(), pop()
+    //                   | 4 |     both act HERE
+    //                   +---+
+    //                   | 5 |
+    //                   +---+
+    //                   | 3 |
+    //                   +---+   bottom, unreachable
+    //
+    //   Trace on the tree above (bottom..TOP), pushing RIGHT then LEFT:
+    //
+    //       [1]        pop 1  ->  [3, 2]      push 3 then 2, so 2 is on top
+    //       [3, 2]     pop 2  ->  [3, 5, 4]
+    //       [3, 5, 4]  pop 4  ->  [3, 5]      4 is a leaf
+    //       [3, 5]     pop 5  ->  [3]
+    //       [3]        pop 3  ->  [6]
+    //       [6]        pop 6  ->  []          visited: 1 2 4 5 3 6
+    //
+    //   Note 3 sits at the bottom the whole time, untouched until the entire
+    //   left branch is exhausted. THAT is what "depth first" means.
+
     while (!todo.empty()) {
         const Node* n = todo.top();    // take from the TOP
-        todo.pop();
+        todo.pop(); // remove top
         out.push_back(n->value);
 
         // Push right first so that left is popped first: a stack reverses
@@ -90,6 +113,28 @@ std::vector<int> bfs(const Node* root) {
 
     std::queue<const Node*> todo;      // FIFO: first in, first out
     todo.push(root);
+
+    //   A QUEUE has TWO ends. push() adds at the back, front()/pop() take from
+    //   the front, so the FIRST thing in is the FIRST out.
+    //
+    //     front(), pop()  ->  +---+---+---+  <- push() adds here
+    //                         | 4 | 5 | 6 |
+    //                         +---+---+---+
+    //                          front     back
+    //
+    //   Trace on the tree above (FRONT..back), pushing LEFT then RIGHT:
+    //
+    //       [1]        pop 1  ->  [2, 3]        level 1 now queued
+    //       [2, 3]     pop 2  ->  [3, 4, 5]
+    //       [3, 4, 5]  pop 3  ->  [4, 5, 6]     level 1 done, level 2 queued
+    //       [4, 5, 6]  pop 4  ->  [5, 6]
+    //       [5, 6]     pop 5  ->  [6]
+    //       [6]        pop 6  ->  []            visited: 1 2 3 4 5 6
+    //
+    //   The queue only ever holds nodes from at most TWO adjacent levels, and
+    //   a level is fully drained before the next begins. THAT is "breadth
+    //   first" -- and it is why todo.size() at the top of a round is exactly
+    //   one level's worth of nodes (see bfs_by_level below).
 
     while (!todo.empty()) {
         const Node* n = todo.front();  // take from the FRONT
